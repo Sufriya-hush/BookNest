@@ -1,82 +1,24 @@
-# BookNest – Library Management System
+# BookNest — Library Management System
 
-A Java-based console application designed to simplify college library management.
-
-## About the Project
-
-BookNest is a menu-driven Library Management System that helps librarians manage books, register members, issue books, process returns, calculate late fines and search the book catalogue.
+A 3-tier Java and MySQL-backed Library Management System built using Object-Oriented Programming (OOP) principles and JDBC persistence.
 
 ## Features
+- **Book & Member Management:** Add books with copy counts and register library members with duplicate-ID validation.
+- **Overloaded Search Engine:** Search catalog records by exact Book ID or partial Title keyword.
+- **Circulation & Borrowing Limits:** Enforces a maximum limit of 3 active borrowed books per member and validates stock availability.
+- **Automated Fine Calculation:** Applies a 7-day grace period and automatically calculates overdue fines at Rs. 2/day.
+- **ACID Transaction Persistence:** Uses MySQL JDBC with `PreparedStatement` and explicit transaction commits/rollbacks to keep inventory and issue logs synchronized.
 
-- Add new books with unique Book IDs.
-- Register library members with unique Member IDs.
-- Issue books to registered members.
-- Return borrowed books.
-- Restrict members to a maximum of 3 borrowed books.
-- Automatically calculate late-return fines.
-- Search books by ID or title keyword.
-- Display books, members and library summaries.
+## Tech Stack
+- **Language:** Java (JDK)
+- **Database:** MySQL 8.0+
+- **Connectivity:** JDBC (`mysql-connector-j`)
 
-## Technologies Used
-
-- Java
-- Object-Oriented Programming
-- ArrayList
-- Scanner
-- Visual Studio Code
-
-## Project Structure
-
-```text
-BookNest/
-├── src/
-│   ├── Book.java
-│   ├── Member.java
-│   ├── Library.java
-│   └── LibraryApp.java
-├── docs/
-├── README.md
-└── .gitignore
-```
-
-## Fine Calculation
-
-The library charges Rs. 2 per day after the first 7 days.
-
-Fine = (Days Kept - 7) × 2
-
-If the book is returned within 7 days, no fine is charged.
-
-## How to Run
-
-1. Install the Java Development Kit (JDK).
-2. Clone or download this repository.
-3. Open the project folder in VS Code.
-4. Open the terminal.
-5. Compile the source files:
-
-```bash
-javac -d out src/*.java
-```
-
-6. Run the application:
-
-```bash
-java -cp out LibraryApp
-```
-
-## Project Constraints
-
-- Console-based application.
-- No database.
-- No file handling.
-- All data is stored in memory during execution.
-- Uses Java's standard `java.util` and `java.lang` packages.
-
-## Author
-
-Your Name
-
-## Project Type
-
-College Academic Project
+## Database Setup & Execution
+1. Open **MySQL Workbench** and execute the `schema.sql` script to create the `booknest` database and tables (`books`, `members`, `issued_books`).
+2. Download **MySQL Connector/J** (`Platform Independent` ZIP) and place the `.jar` file inside `src/` as `mysql-connector.jar`.
+3. Open `src/Library.java` and update `DB_PASS` with your local MySQL root password.
+4. Open Command Prompt inside the `src` directory, compile, and run:
+   ```bash
+   javac *.java
+   java -cp ".;mysql-connector.jar" LibraryApp

@@ -1,18 +1,11 @@
-# Java compiled files
+# Compiled Java bytecode
 *.class
 
-# VS Code settings
-.vscode/
+# MySQL JDBC Driver JAR
+*.jar
 
-# Temporary files
-*.tmp
-*.log
-
-# Build folders
-bin/
-out/
-build/
-
-# Operating system files
+# OS and IDE files
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
