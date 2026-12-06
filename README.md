@@ -22,3 +22,6 @@ A 3-tier Java and MySQL-backed Library Management System built using Object-Orie
    ```bash
    javac *.java
    java -cp ".;mysql-connector.jar" LibraryApp
+
+## Author
+**Sufriya Hussain R**
